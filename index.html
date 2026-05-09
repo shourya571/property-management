@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRIJAN RESIDENCY - Quotations</title>
+    <body>
+        <div class="container">
+            <header>
+                <div class="logo">
+                    <img src="logo1.jpg" alt="Srijan Residency Logo">
+                    <h1>SRIJAN RESIDENCY</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="home.html" >Home</a></li>
+                        <li><a href="properties.html" id="properties-link">Inventory</a></li>
+                        <li><a href="inventory.html" id="inventory-link"> Properties</a></li>
+                        <li><a href="payment.html" id="payment-link">Payments</a></li>
+                        <li><a href="index.html" class="active" >Quotations</a></li>
+                        <li><a href="phone.html" id="CRM-link">CRM</a></li>
+                    </ul>
+                </nav>
+            </header>
+    <style>
+        
+        :root {
+            --primary-color: #d4af37;
+            --secondary-color: #222;
+            --light-color:#f5f5f5;
+            --dark-color: #333;
+            --border-color: #dee2e6;
+        
+    --spacing: 20px;
+
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        body {
+    background-color: #222;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    margin-right: 15px;
+}
+
+.logo h1 {
+    color: var(--primary-color);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    color: var(--light-color);
+}
+
+nav li {
+    margin-left: 30px;
+    position: relative;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+nav a.active {
+    color: var(--primary-color);
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+nav a i {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+      
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .selection-area {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .search-box, .filter-box {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .search-box h3, .filter-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+        
+        .property-card {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+        
+        .property-header {
+            background-color: var(--primary-color);
+            color: black;
+            padding: 5px 10px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .property-body {
+            padding: 8px 10px;
+        }
+        
+        .property-detail {
+            margin-bottom: 3px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-detail span:first-child {
+            font-weight: bold;
+        }
+        
+        .property-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+        
+        .btn {
+            padding: 4px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            font-size: 12px;
+        }
+        
+        .btn-view {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-view:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .btn-quote {
+            background-color: var(--primary-color);
+            color: black;
+        }
+        
+        .btn-quote:hover {
+            background-color: #c4a029;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 30px auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal-header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .property-info {
+            background-color: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .submit-row {
+            text-align: right;
+            margin-top: 15px;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: black;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #c4a029;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 80px;
+            font-size: 14px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .badge-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="selection-area">
+            <div class="search-box">
+                <h3>Search Plot</h3>
+                <input type="text" id="plotSearch" placeholder="Enter plot number...">
+            </div>
+            
+            <div class="filter-box">
+                <h3>Filter by Category</h3>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="A">A Series</option>
+                    <option value="B">B Series</option>
+                    <option value="C">C Series</option>
+                    <option value="D">D Series</option>
+                    <option value="E">E Series</option>
+                    <option value="F">F Series</option>
+                    <option value="LIG">LIG Series</option>
+                </select>
+            </div>
+        </div>
+     
+        
+        <!-- Property Grid -->
+        <div class="property-grid" id="propertyGrid">
+            <div class="loading">Loading properties...</div>
+            
+        </div>
+    </div>
+
+    <!-- Quotation Modal -->
+    <div id="quotationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2>Generate Quotation</h2>
+            </div>
+            
+            <div class="property-info">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Property ID:</label>
+                        <strong id="modalPropertyId"></strong>
+                    </div>
+                    <div class="form-group">
+                        <label>Area (Sq M):</label>
+                        <strong id="modalAreaSqM"></strong>
+                    </div>
+                    <div class="form-group">
+                        <label>Area (Sq Ft):</label>
+                        <strong id="modalAreaSqFt"></strong>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="quotationForm">
+                <input type="hidden" id="propertyId" name="propertyId">
+                <input type="hidden" id="quotationId" name="quotationId">
+                <input type="hidden" id="areaSqM" name="areaSqM">
+                <input type="hidden" id="areaSqFt" name="areaSqFt">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="text" id="date" name="date" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name:</label>
+                        <input type="text" id="customerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number:</label>
+                        <input type="text" id="customerPhone" name="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerEmail">Email:</label>
+                        <input type="email" id="customerEmail" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAadhar">Aadhar Number:</label>
+                        <input type="text" id="customerAadhar" name="aadhar">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Address:</label>
+                    <textarea id="customerAddress" name="address"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ratePerSqFt">Rate per Sq Ft (₹):</label>
+                        <input type="number" id="ratePerSqFt" name="baseRate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="totalPrice">Total Price (₹):</label>
+                        <input type="text" id="totalPrice" name="totalPrice" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quotationNotes">Notes:</label>
+                    <textarea id="quotationNotes" name="notes"></textarea>
+                </div>
+                
+                <div class="submit-row">
+                    <button type="submit" class="btn btn-submit">Generate Quotation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Complete property data from the layout
+        const propertyData = [
+            {id: "A-1", size: 153.63, area: 1653.00, quotations: 3},
+            {id: "A-2", size: 153.19, area: 1648.32, quotations: 0},
+            {id: "A-3", size: 153.78, area: 1654.63, quotations: 0},
+            {id: "A-4", size: 154.41, area: 1661.47, quotations: 0},
+            {id: "A-5", size: 153.10, area: 1668.87, quotations: 0},
+            {id: "A-6", size: 155.79, area: 1676.26, quotations: 0},
+            {id: "A-7", size: 156.48, area: 1683.72, quotations: 0},
+            {id: "A-8", size: 157.01, area: 1689.42, quotations: 0},
+            {id: "A-9", size: 157.29, area: 1692.44, quotations: 0},
+            {id: "A-10", size: 157.55, area: 1695.23, quotations: 0},
+            {id: "A-11", size: 163.74, area: 1761.84, quotations: 0},
+            {id: "A-12", size: 152.19, area: 1637.56, quotations: 0},
+            {id: "A-13", size: 149.30, area: 1606.47, quotations: 0},
+            {id: "A-14", size: 147.45, area: 1586.56, quotations: 0},
+            {id: "A-15", size: 145.63, area: 1566.98, quotations: 0},
+            {id: "A-16", size: 143.82, area: 1547.50, quotations: 0},
+            {id: "A-17", size: 135.00, area: 1452.60, quotations: 0},
+            {id: "A-18", size: 120.00, area: 1291.00, quotations: 0},
+            {id: "A-19", size: 120.00, area: 1291.00, quotations: 0},
+            {id: "A-20", size: 120.00, area: 1291.00, quotations: 0},
+            {id: "A-21", size: 120.00, area: 1291.00, quotations: 0},
+            {id: "A-22", size: 135.00, area: 1452.60, quotations: 0},
+            {id: "A-23", size: 136.00, area: 1463.36, quotations: 0},
+            {id: "A-24", size: 137.23, area: 1476.58, quotations: 0},
+            {id: "A-25", size: 138.59, area: 1491.20, quotations: 0},
+            {id: "A-26", size: 142.90, area: 1537.60, quotations: 0},
+            {id: "A-27", size: 142.90, area: 1537.60, quotations: 0},
+            {id: "B-1", size: 166.01, area: 1786.22, quotations: 0},
+            {id: "B-2", size: 111.25, area: 1197.00, quotations: 0},
+            {id: "B-3", size: 111.24, area: 1196.93, quotations: 0},
+            {id: "B-4", size: 111.23, area: 1196.80, quotations: 0},
+            {id: "B-5", size: 111.13, area: 1195.70, quotations: 0},
+            {id: "B-6", size: 110.94, area: 1193.70, quotations: 0},
+            {id: "B-7", size: 110.76, area: 1191.70, quotations: 0},
+            {id: "B-8", size: 110.58, area: 1189.80, quotations: 0},
+            {id: "B-9", size: 110.41, area: 1188.00, quotations: 0},
+            {id: "B-10", size: 110.36, area: 1187.46, quotations: 0},
+            {id: "B-11", size: 110.32, area: 1187.00, quotations: 0},
+            {id: "B-12", size: 110.28, area: 1186.65, quotations: 0},
+            {id: "B-13", size: 110.23, area: 1186.00, quotations: 0},
+            {id: "B-14", size: 109.85, area: 1182.00, quotations: 0},
+            {id: "B-15", size: 109.52, area: 1170.45, quotations: 0},
+            {id: "B-16", size: 111.49, area: 1199.50, quotations: 0},
+            {id: "B-17", size: 114.17, area: 1228.47, quotations: 0},
+            {id: "B-18", size: 116.86, area: 1257.38, quotations: 0},
+            {id: "B-19", size: 119.36, area: 1284.27, quotations: 0},
+            {id: "C-1", size: 154.68, area: 1664.00, quotations: 0},
+            {id: "C-2", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-3", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-4", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-5", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-6", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-7", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-8", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-9", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-10", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-11", size: 108.00, area: 1162.00, quotations: 0},
+            {id: "C-12", size: 133.83, area: 1440.00, quotations: 0},
+            {id: "D-1", size: 129.96, area: 1398.00, quotations: 0},
+            {id: "D-2", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-3", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-4", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-5", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-6", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-7", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-8", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-9", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-10", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-11", size: 102.00, area: 1097.50, quotations: 0},
+            {id: "D-12", size: 109.11, area: 1174.00, quotations: 0},
+            {id: "E-1", size: 133.13, area: 1432.46, quotations: 0},
+            {id: "E-2", size: 120.61, area: 1297.76, quotations: 0},
+            {id: "E-3", size: 121.45, area: 1308.80, quotations: 0},
+            {id: "E-4", size: 122.40, area: 1317.00, quotations: 0},
+            {id: "E-5", size: 123.36, area: 1327.29, quotations: 0},
+            {id: "E-6", size: 124.45, area: 1339.00, quotations: 0},
+            {id: "E-7", size: 126.28, area: 1358.78, quotations: 0},
+            {id: "E-8", size: 128.23, area: 1379.70, quotations: 0},
+            {id: "E-9", size: 129.70, area: 1395.60, quotations: 0},
+            {id: "E-10", size: 130.30, area: 1402.00, quotations: 0},
+            {id: "E-11", size: 130.65, area: 1405.76, quotations: 0},
+            {id: "E-12", size: 131.08, area: 1410.41, quotations: 0},
+            {id: "E-13", size: 131.50, area: 1414.88, quotations: 0},
+            {id: "E-14", size: 131.75, area: 1417.64, quotations: 0},
+            {id: "E-15", size: 132.01, area: 1420.40, quotations: 0},
+            {id: "E-16", size: 132.77, area: 1428.55, quotations: 0},
+            {id: "E-17", size: 133.95, area: 1441.31, quotations: 0},
+            {id: "E-18", size: 135.14, area: 1454.00, quotations: 0},
+            {id: "F-1", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-2", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-3", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-4", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-5", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-6", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-7", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-8", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-9", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-10", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-11", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-12", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-13", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-14", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-15", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-16", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-17", size: 90.00, area: 968.40, quotations: 0},
+            {id: "F-18", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-1", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-2", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-3", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-4", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-5", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-6", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-7", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-8", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-9", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-10", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-11", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-12", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-13", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-14", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-15", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-16", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-17", size: 90.00, area: 968.40, quotations: 0},
+            {id: "LIG-18", size: 90.00, area: 968.40, quotations: 0}
+        ];
+
+        // DOM Elements
+        const propertyGrid = document.getElementById('propertyGrid');
+        const plotSearch = document.getElementById('plotSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const quotationModal = document.getElementById('quotationModal');
+        const closeModal = document.querySelector('.close');
+        const quotationForm = document.getElementById('quotationForm');
+        const ratePerSqFt = document.getElementById('ratePerSqFt');
+        const totalPrice = document.getElementById('totalPrice');
+        const areaSqFtInput = document.getElementById('areaSqFt');
+        let quotationsData = [];
+
+
+        // Generate property cards
+        function generatePropertyCards(properties) {
+            propertyGrid.innerHTML = '';
+            
+            properties.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                
+                card.innerHTML = `
+                    <div class="property-header">
+                        ${property.id}
+                    </div>
+                    <div class="property-body">
+                        <div class="property-detail">
+                            <span>Size:</span> 
+                            <span>${property.size} m²</span>
+                        </div>
+                        <div class="property-detail">
+                            <span>Area:</span> 
+                            <span>${property.area} ft²</span>
+                        </div>
+                        <div class="property-detail">
+                            <span>Quotes:</span> 
+                            <span>${property.quotations} ${property.quotations > 0 ? '<span class="badge badge-primary">'+property.quotations+'</span>' : ''}</span>
+                        </div>
+                        <div class="property-actions">
+                           
+                            <button class="btn btn-quote" data-id="${property.id}" data-size="${property.size}" data-area="${property.area}">Quote</button>
+                        </div>
+                    </div>
+                `;
+                
+                propertyGrid.appendChild(card);
+            });
+            
+            // Add event listeners to quote buttons
+            document.querySelectorAll('.btn-quote').forEach(button => {
+                button.addEventListener('click', function() {
+                    const propertyId = this.getAttribute('data-id');
+                    const areaSqM = this.getAttribute('data-size');
+                    const areaSqFt = this.getAttribute('data-area');
+                    openQuotationModal(propertyId, areaSqM, areaSqFt);
+                });
+            });
+        }
+
+        
+        
+
+
+        // Filter properties
+        function filterProperties() {
+            const searchTerm = plotSearch.value.toLowerCase();
+            const category = categoryFilter.value;
+            
+            let filteredProperties = propertyData;
+            
+            if (searchTerm) {
+                filteredProperties = filteredProperties.filter(property => 
+                    property.id.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (category !== 'all') {
+                filteredProperties = filteredProperties.filter(property => 
+                    property.id.startsWith(category)
+                );
+            }
+            
+            generatePropertyCards(filteredProperties);
+        }
+
+        // Open quotation modal
+        function openQuotationModal(propertyId, areaSqM, areaSqFt) {
+            // Set modal values
+            document.getElementById('modalPropertyId').textContent = propertyId;
+            document.getElementById('modalAreaSqM').textContent = areaSqM;
+            document.getElementById('modalAreaSqFt').textContent = areaSqFt;
+            // Set form values
+            document.getElementById('propertyId').value = propertyId;
+            document.getElementById('quotationId').value = generateQuotationId();
+            document.getElementById('areaSqM').value = areaSqM;
+            document.getElementById('areaSqFt').value = areaSqFt;
+            // Set current date
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('en-GB');
+            document.getElementById('date').value = formattedDate;
+            
+            // Reset form fields
+            ratePerSqFt.value = '';
+            totalPrice.value = '';
+            quotationForm.reset();
+            
+            // Show the modal
+            quotationModal.style.display = 'block';
+        }
+
+        // Generate a unique quotation ID
+        function generateQuotationId() {
+            const timestamp = new Date().getTime();
+            return `QT-${timestamp}`;
+        }
+
+        // Calculate total price
+        function calculateTotalPrice() {
+            const rate = parseFloat(ratePerSqFt.value) || 0;
+            const area = parseFloat(areaSqFtInput.value) || 0;
+            const total = rate * area;
+            
+            totalPrice.value = total.toLocaleString('en-IN');
+            return total;
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial property cards
+            generatePropertyCards(propertyData);
+            
+            // Search and filter events
+            plotSearch.addEventListener('input', filterProperties);
+            categoryFilter.addEventListener('change', filterProperties);
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                quotationModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === quotationModal) {
+                    quotationModal.style.display = 'none';
+                }
+            });
+            
+            // Calculate total price when rate changes
+            ratePerSqFt.addEventListener('input', calculateTotalPrice);
+            
+            // Form submission
+            quotationForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(quotationForm);
+                const quotationData = {};
+                
+                formData.forEach((value, key) => {
+                    quotationData[key] = value;
+                });
+                
+                // Add total price (calculated from rate and area)
+                quotationData.totalPrice = calculateTotalPrice();
+                
+                // Here you would normally send this data to the server
+                console.log('Quotation Data:', quotationData);
+                
+                // For demo purposes, show success message and close modal
+                alert('Quotation generated successfully!');
+                quotationModal.style.display = 'none';
+                
+                // Update quotation count for the property (in a real app)
+                const propertyId = quotationData.propertyId;
+                const property = propertyData.find(p => p.id === propertyId);
+                if (property) {
+                    property.quotations += 1;
+                    filterProperties(); // Refresh property cards
+                }
+            });
+        });
+//         fetch("http://127.0.0.1:5000/property", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ action: "quote", property_id: 1 })
+// })
+// .then(response => response.json())
+// .then(data => alert("Property Price: $" + data.price))
+// .catch(error => console.error("Error:", error));
+
+    </script>
+</body>
+</html>
+            
+            
+           

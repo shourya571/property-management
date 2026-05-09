@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phone Book</title>
+    <link rel="stylesheet" href="phone.css">
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="logo1.jpg" alt="Srijan Residency Logo">
+                <h1>SRIJAN RESIDENCY</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"  >Home</a></li>
+                    <li><a href="properties.html" id="properties-link">Inventory</a></li>
+                    <li><a href="inventory.html" id="inventory-link"> Properties</a></li>
+                    <li><a href="payment.html" id="payment-link">Payments</a></li>
+                    <li><a href="index.html" id="quotations-link">Quotations</a></li>
+                    <li><a href="phone.html" class="active">CRM</a></li>
+                </ul>
+            </nav>
+        </header>
+    <div class="container">
+        <h1>Phone Book</h1>
+        <button id="addContactBtn">Add Contact</button>
+        
+        <div id="contactForm">
+            <input type="text" id="nameInput" placeholder="Name">
+            <input type="tel" id="phoneInput" placeholder="Phone Number">
+            <button id="saveContactBtn">Save Contact</button>
+        </div>
+
+        <input type="text" id="searchInput" placeholder="Search contacts...">
+        <button id="searchBtn">Search</button>
+
+        <ul id="contactList"></ul>
+    </div>
+
+    <script src="phone.js"></script>
+</body>
+</html>

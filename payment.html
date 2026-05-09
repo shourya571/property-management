@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srijan Residency Payment Management</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="logo1.jpg" alt="Srijan Residency Logo">
+                <h1>SRIJAN RESIDENCY</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="properties.html" >Inventory</a></li>
+                    <li><a href="inventory.html" >Properties</a></li>
+                    <li><a href="payment.html" class="active" >Payments</a></li>
+                    <li><a href="index.html" >Quotations</a></li>
+                    <li><a href="phone.html" >CRM</a></li>
+                </ul>
+            </nav>
+        </header>
+    <div class="container">
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'properties')">Properties</button>
+                <button class="tab" onclick="openTab(event, 'payments')">Payment Receipts</button>
+            </div>
+            
+            <div id="properties" class="tab-content active">
+                <div class="filter-block">
+                    <div class="search-filter">
+                        <input type="text" id="propertySearch" placeholder="Search by Plot No" onkeyup="filterProperties()">
+                        <select id="blockFilter" onchange="filterProperties()">
+                            <option value="">All Blocks</option>
+                            <option value="A">Block A</option>
+                            <option value="B">Block B</option>
+                            <option value="C">Block C</option>
+                            <option value="D">Block D</option>
+                            <option value="E">Block E</option>
+                            <option value="F">Block F</option>
+                            <option value="LIG">Block LIG</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="resetFilters()">Reset</button>
+                    </div>
+                </div>
+                
+                <div id="propertyContainer">
+                    <!-- Properties will be loaded here dynamically -->
+                </div>
+            </div>
+            
+            <div id="payments" class="tab-content">
+                <div class="filter-block">
+                    <div class="search-filter">
+                        <input type="text" id="paymentSearch" placeholder="Search by Plot No">
+                        <select id="paymentBlockFilter">
+                            <option value="">All Blocks</option>
+                            <option value="A">Block A</option>
+                            <option value="B">Block B</option>
+                            <option value="C">Block C</option>
+                            <option value="D">Block D</option>
+                            <option value="E">Block E</option>
+                            <option value="F">Block F</option>
+                            <option value="LIG">Block LIG</option>
+                        </select>
+                        <select id="paymentStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="fully_paid">Fully Paid</option>
+                            <option value="partially_paid">Partially Paid</option>
+                            <option value="not_paid">Not Paid</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="filterPayments()">Filter</button>
+                    </div>
+                </div>
+                
+                <table id="paymentTable">
+                    <thead>
+                        <tr>
+                            <th>Plot No</th>
+                            <th>Size (Sq.M)</th>
+                            <th>Area (Sq.Ft)</th>
+                            <th>Total Amount</th>
+                            <th>Booking Amount</th>
+                            <th>Paid Amount</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTableBody">
+                        <!-- Payment data will be loaded here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Receive Payment</h2>
+            <div id="selectedPropertyInfo"></div>
+            <hr>
+            <form id="paymentForm" action="abc.java">
+                <input type="hidden" id="plotNo">
+                
+                <div class="form-group">
+                    <label for="paymentAmount">Payment Amount (₹)</label>
+                    <input type="number" id="paymentAmount" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentDate">Payment Date</label>
+                    <input type="date" id="paymentDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentMode">Payment Mode</label>
+                    <select id="paymentMode" required>
+                        <option value="">Select Payment Mode</option>
+                        <option value="cash">Cash</option>
+                        <option value="cheque">Cheque</option>
+                        <option value="neft">NEFT/RTGS</option>
+                        <option value="upi">UPI</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentReference">Reference No. (Optional)</label>
+                    <input type="text" id="paymentReference">
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentNotes">Notes (Optional)</label>
+                    <input type="text" id="paymentNotes">
+                </div>
+                
+                <div class="payment-history" id="paymentHistory">
+                    <h3>Payment History</h3>
+                    <!-- Payment history will be loaded here -->
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" id="editButton" disabled>Edit</button>
+                    <button type="button" class="btn btn-primary" id="advancePaymentButton">Mark as Advance</button>
+                    <button type="submit" class="btn btn-primary">Save Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="payment.js"></script>
+</body>
+</html>
+    

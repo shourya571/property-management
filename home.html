@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srijan Residency</title>
+    <link rel="stylesheet" href="m.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="logo1.jpg" alt="Srijan Residency Logo">
+                <h1>SRIJAN RESIDENCY</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="properties.html">Inventory</a></li>
+                    <li><a href="inventory.html">Properties</a></li>
+                    <li><a href="payment.html">Payments</a></li>
+                    <li><a href="index.html">Quotations</a></li>
+                    <li><a href="phone.html">CRM</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">Property Overview</h2>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title">Property Status</h3>
+                        <div class="chart-area">
+                            <div id="property-chart"></div>
+                            <div class="chart-center">
+                                <p>Total</p>
+                                <h2 id="total-count">124</h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="property-stats">
+                        <div class="stat-card" id="available-card" data-status="available">
+                            <div class="stat-header">
+                                <h3 class="stat-title">Available Property</h3>
+                                <div class="stat-icon available"></div>
+                            </div>
+                            <div class="stat-value">90</div>
+                            <div class="stat-percentage"></div>
+                        </div>
+
+                        <div class="stat-card" id="booked-card" data-status="booked">
+                            <div class="stat-header">
+                                <h3 class="stat-title">Booked Property</h3>
+                                <div class="stat-icon booked"></div>
+                            </div>
+                            <div class="stat-value">20</div>
+                            <div class="stat-percentage"></div>
+                        </div>
+
+                        <div class="stat-card" id="sold-card" data-status="sold">
+                            <div class="stat-header">
+                                <h3 class="stat-title">Sold Property</h3>
+                                <div class="stat-icon sold"></div>
+                            </div>
+                            <div class="stat-value">10</div>
+                            <div class="stat-percentage"></div>
+                        </div>
+
+                        <div class="stat-card" id="mortgage-card" data-status="mortgage">
+                            <div class="stat-header">
+                                <h3 class="stat-title">Mortgage Property</h3>
+                                <div class="stat-icon mortgage"></div>
+                            </div>
+                            <div class="stat-value">4</div>
+                            <div class="stat-percentage"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="min.js"></script>
+</body>
+</html>
